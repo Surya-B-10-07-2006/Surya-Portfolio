@@ -1,7 +1,7 @@
 import { Award, BookOpen, Code, Target, Sparkles } from "lucide-react";
 
 const stats = [
-  { icon: Award, value: "10+", label: "Certifications", color: "from-cyan-500 to-blue-500", glow: "shadow-glow-cyan" },
+  { icon: Award, value: "5", label: "Certifications", color: "from-cyan-500 to-blue-500", glow: "shadow-glow-cyan" },
   { icon: Code, value: "3+", label: "Projects", color: "from-blue-500 to-purple-500", glow: "shadow-glow-purple" },
   { icon: BookOpen, value: "7.3", label: "CGPA", color: "from-purple-500 to-pink-500", glow: "shadow-glow-purple" },
   { icon: Target, value: "6+", label: "Key Skills", color: "from-teal-500 to-cyan-500", glow: "shadow-glow-cyan" },

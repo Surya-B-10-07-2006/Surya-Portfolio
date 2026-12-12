@@ -1,69 +1,26 @@
+import { ArrowUpRight } from "lucide-react";
+
 const interests = [
-  {
-    emoji: "📊",
-    title: "Data Analytics",
-    description: "Uncovering patterns and trends from raw data to drive business decisions.",
-    tools: ["Tableau", "Power BI", "Excel", "Python", "SQL"],
-    color: "from-cyan-500 to-blue-600",
-    glow: "hover:shadow-glow-cyan",
-    borderColor: "hover:border-cyan-500/40",
-  },
-  {
-    emoji: "🧠",
-    title: "Business Intelligence",
-    description: "Transforming data into interactive dashboards and strategic insights.",
-    tools: ["Data Visualization", "Dashboard Development", "KPI Tracking"],
-    color: "from-purple-500 to-pink-500",
-    glow: "hover:shadow-glow-purple",
-    borderColor: "hover:border-purple-500/40",
-  },
-  {
-    emoji: "🤖",
-    title: "Data Science",
-    description: "Building intelligent models and predictive analytics solutions.",
-    tools: ["Machine Learning", "Deep Learning", "Big Data Analytics"],
-    color: "from-teal-500 to-cyan-400",
-    glow: "hover:shadow-glow-cyan",
-    borderColor: "hover:border-teal-500/40",
-  },
+  { title: "Data Analytics", description: "Explore, validate, and explain what the data is showing.", deliverables: "KPI dashboards and cohort analysis", accent: "text-primary" },
+  { title: "Business Intelligence", description: "Connect performance measures to practical decisions.", deliverables: "Interactive reporting and decision dashboards", accent: "text-emerald-600 dark:text-emerald-400" },
+  { title: "Data Science", description: "Apply statistical thinking to prediction and discovery.", deliverables: "Predictive modeling and explainable AI", accent: "text-violet-600 dark:text-violet-400" },
+  { title: "Generative AI", description: "Use language models to streamline data workflows.", deliverables: "Automated ETL and LLM-assisted agents", accent: "text-primary" },
 ];
 
-export const Interests = () => {
-  return (
-    <section id="interests" className="py-20 px-4 scroll-mt-20 data-grid">
-      <div className="container max-w-6xl">
-        <div className="text-center mb-14 animate-fade-in space-y-3">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Focus Areas</p>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gradient">Areas of Interest</h2>
-          <p className="text-muted-foreground text-lg max-w-lg mx-auto">My passion and core specialization domains</p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 animate-slide-up">
-          {interests.map((interest, index) => (
-            <div key={index} className={`group glass-card gradient-border p-8 space-y-6 text-center hover:scale-105 ${interest.glow} ${interest.borderColor} transition-smooth`}>
-              <div className="relative mx-auto w-20 h-20">
-                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${interest.color} blur-xl opacity-40 group-hover:opacity-70 transition-smooth`} />
-                <div className={`relative w-20 h-20 rounded-2xl bg-gradient-to-br ${interest.color} p-0.5`}>
-                  <div className="w-full h-full rounded-[14px] bg-card flex items-center justify-center text-3xl">{interest.emoji}</div>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-smooth">{interest.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{interest.description}</p>
-              </div>
-
-              <div className="flex flex-wrap gap-2 justify-center">
-                {interest.tools.map((tool, i) => (
-                  <span key={i} className="px-3 py-1.5 text-xs font-medium rounded-full bg-primary/8 border border-primary/20 text-primary hover:border-primary hover:bg-primary/15 hover:scale-105 transition-smooth font-mono">
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+export const Interests = () => (
+  <section className="px-4 py-24 sm:px-6">
+    <div className="mx-auto max-w-7xl">
+      <div className="max-w-2xl">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Research &amp; Interests</p>
+        <h2 className="mt-3 font-heading text-3xl font-semibold sm:text-4xl">Areas I’m curious about</h2>
       </div>
-    </section>
-  );
-};
+      <div className="mt-9 grid gap-4 sm:grid-cols-2">
+        {interests.map((item, index) => <article key={item.title} className="flex min-h-56 flex-col justify-between rounded-xl border border-border bg-card p-6">
+          <div className="flex items-start justify-between"><span className={`font-mono text-xs ${item.accent}`}>0{index + 1} / FOCUS</span><ArrowUpRight aria-hidden="true" className="h-4 w-4 text-muted-foreground" /></div>
+          <div className="mt-7"><h3 className="font-heading text-xl font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p></div>
+          <div className="mt-6 border-t border-border pt-4"><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Core deliverables</p><p className="mt-1 text-sm font-medium">{item.deliverables}</p></div>
+        </article>)}
+      </div>
+    </div>
+  </section>
+);

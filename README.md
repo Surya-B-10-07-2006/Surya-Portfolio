@@ -32,9 +32,18 @@ React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, L
 │   │   └── profile.jpg
 │   ├── components/
 │   │   ├── ui/
+│   │   ├── BusinessIntelligence.tsx
 │   │   ├── Contact.tsx
+│   │   ├── Education.tsx
+│   │   ├── GitHubActivity.tsx
 │   │   ├── Hero.tsx
-│   │   └── Projects.tsx
+│   │   ├── Interests.tsx
+│   │   ├── Navigation.tsx
+│   │   ├── Perspective.tsx
+│   │   ├── Projects.tsx
+│   │   ├── Skills.tsx
+│   │   ├── VisualIntelligence.tsx
+│   │   └── Workflow.tsx
 │   ├── hooks/
 │   ├── lib/
 │   │   └── utils.ts
@@ -45,6 +54,7 @@ React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, L
 │   ├── index.css
 │   └── main.tsx
 ├── .gitignore
+├── .env.example
 ├── components.json
 ├── eslint.config.js
 ├── index.html
@@ -66,6 +76,8 @@ cd Surya-Portfolio
 npm install
 npm run dev
 ```
+
+The contact form uses Web3Forms. Copy `.env.example` to `.env.local`, replace the TODO value with your Web3Forms access key, and configure `VITE_WEB3FORMS_ACCESS_KEY` in Netlify's environment variables before deploying. Do not commit access keys.
 
 Build for production with:
 

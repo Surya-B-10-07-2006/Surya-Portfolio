@@ -1,114 +1,160 @@
-import { Badge } from "@/components/ui/badge";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, GitBranch, Layers3 } from "lucide-react";
+import {
+  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
+} from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, BarChart2, BarChart3, Brain, Globe } from "lucide-react";
 
-const projects = [
-  {
-    title: "GoldPulse",
-    status: "Deployed",
-    icon: BarChart2,
-    accentColor: "from-yellow-400 to-orange-500",
-    glowColor: "hover:shadow-[0_0_30px_rgba(251,191,36,0.25)]",
-    description:
-      "Streamlit app for predicting precious metal prices using ARIMA forecasting with real-time data and multi-currency support. Features ARIMA time series forecasting (1-day & 7-day predictions), interactive price analysis, and responsive dashboard UI.",
-    tech: ["Python", "Streamlit", "ARIMA"],
-    link: "https://gold-pulse.streamlit.app/",
-    isActive: false,
-  },
+type Project = {
+  title: string;
+  category: "Machine Learning & GenAI" | "BI & Forecasting" | "Data Engineering";
+  status: "Deployed" | "In Development";
+  description: string;
+  metrics: string[];
+  problem: string[];
+  pipeline: string[];
+  dataset: string;
+  results: string;
+  live?: string;
+  architecture?: boolean;
+};
+
+const projects: Project[] = [
   {
     title: "DataPulse AI",
+    category: "Data Engineering",
     status: "Deployed",
-    icon: Brain,
-    accentColor: "from-cyan-400 to-blue-600",
-    glowColor: "hover:shadow-glow-cyan",
-    description:
-      "DataPulse AI is an intelligent data cleaning and natural language data manipulation platform. Upload your CSV or Excel files, clean them instantly with a single click, or use simple everyday language to transform, filter, and modify your datasets.",
-    tech: ["Streamlit", "Pandas", "Groq API"],
-    link: "https://data-pulse-ai.streamlit.app/",
-    isActive: false,
+    description: "An intelligent data-cleaning and natural-language data-manipulation platform for CSV and Excel datasets.",
+    metrics: ["10,000+ records profiled", "~80% less manual preparation", "Natural-language data layer"],
+    problem: ["Manual data preparation can slow analysis.", "A plain-language workflow makes common data transformations more accessible."],
+    pipeline: ["CSV and Excel upload with cleaning and validation.", "Pandas-powered transformations guided by natural-language requests and Groq."],
+    dataset: "TODO: Dataset details not provided.",
+    results: "TODO: Project evaluation results not provided.",
+    live: "https://data-pulse-ai.streamlit.app/",
   },
   {
     title: "InsightX",
+    category: "Machine Learning & GenAI",
     status: "In Development",
-    icon: BarChart3,
-    accentColor: "from-cyan-400 to-blue-500",
-    glowColor: "hover:shadow-[0_0_30px_rgba(34,211,238,0.25)]",
-    description:
-      "Built an ML + LLM engineering-risk intelligence platform ingesting PHR reports and GitHub repos, extracting 6+ project-health dimensions (code quality, team performance, dependencies, testing, delivery, historical signals) through automated data cleaning, feature engineering, and statistical risk profiling to predict project failure ahead of critical delivery milestones. Developed XGBoost, Random Forest, clustering, and forecasting models achieving up to 80% prediction accuracy for failure type, delivery delays, defect growth, technical-debt hotspots, and burnout risk; applied SHAP explainability and dependency analysis to surface key risk drivers as evidence-backed insights. Engineered an LLM-powered decision layer (Groq) converting ML outputs into executive summaries, root-cause explanations, what-if scenarios, and ROI simulations — delivered via a React dashboard, automated PDF reports, and real-time alerts for proactive risk mitigation.",
-    tech: ["React", "Python", "Machine Learning", "XGBoost", "Random Forest", "SHAP", "Groq"],
-    link: "#",
-    isActive: false,
+    description: "An ML + LLM engineering-risk intelligence platform that profiles project health and turns evidence into executive guidance.",
+    metrics: ["Up to 80% accuracy on evaluated tasks", "6+ project-health dimensions", "SHAP + Groq"],
+    problem: ["Project risks can be distributed across reports, repositories, and delivery signals.", "Decision-makers need interpretable risk drivers, not just model outputs."],
+    pipeline: ["Ingest PHR reports and GitHub repositories; clean, engineer features, and profile project risk.", "XGBoost, Random Forest, clustering, forecasting, SHAP explainability, and a Groq-powered decision layer."],
+    dataset: "TODO: Dataset details not provided.",
+    results: "TODO: Evaluation details and source for reported accuracy need confirmation.",
+    architecture: true,
   },
   {
     title: "Powerleau",
+    category: "Machine Learning & GenAI",
     status: "In Development",
-    icon: Globe,
-    accentColor: "from-purple-400 to-cyan-500",
-    glowColor: "hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]",
-    description:
-      'Architected a multi-agent autonomous analytics platform (Python, LangChain-style orchestration, Groq LLM inference) integrating 3 specialized AI agents — Data Analyst, Data Scientist, BI Analyst — to autonomously ingest, clean, and analyze CSV/XLSX/JSON/Parquet datasets across 4+ file formats, reducing manual EDA and reporting time by an estimated 70–80% through parallelized agent workflows for diagnostic analysis, root-cause detection, and automated business recommendations. Built an end-to-end automated ML pipeline with intelligent target/problem-type detection, automated feature engineering, and model selection across classification, regression, forecasting, and anomaly detection tasks, incorporating cross-validation and SHAP-based explainability for model diagnostics — enabling non-technical stakeholders to interpret model decisions and driving BI-aligned, feasibility-scored business recommendations via LLM-powered (Groq) reasoning. Designed a "Verified Intelligence" traceability architecture combining Python computation, LLM reasoning (Groq), and real-time external evidence retrieval (Tavily API) to ground every AI-generated insight back to source data, calculations, and research citations — deployed on a full-stack React + FastAPI + MongoDB platform supporting reproducible analysis history and automated PDF/PPTX/XLSX/CSV report exports for enterprise-grade decision-making platform.',
-    tech: ["Python", "LangChain", "Groq", "FastAPI", "MongoDB", "React"],
-    link: "#",
-    isActive: false,
+    description: "A multi-agent analytics platform for automated exploration, machine learning, and BI recommendations with traceable insights.",
+    metrics: ["3 AI agents: Data Analyst, Data Science, BI", "4+ file formats", "SHAP"],
+    problem: ["Exploration and reporting across datasets can require repetitive manual work.", "Generated recommendations need links to source data, computation, and evidence."],
+    pipeline: ["Specialized analytics agents coordinate ingestion, cleaning, EDA, and automated ML workflows.", "Verified Intelligence combines Python computation, Groq reasoning, Tavily evidence retrieval, and SHAP explainability."],
+    dataset: "TODO: Dataset details not provided.",
+    results: "TODO: Evaluation results not provided.",
+    architecture: true,
+  },
+  {
+    title: "GoldPulse",
+    category: "BI & Forecasting",
+    status: "Deployed",
+    description: "A Streamlit application for precious-metal price forecasting, interactive price analysis, and multi-currency views.",
+    metrics: ["1-day and 7-day ARIMA forecasts", "Multi-currency"],
+    problem: ["Precious-metal prices need clear, accessible trend exploration.", "Forecast views help compare short-term and weekly projections."],
+    pipeline: ["ARIMA time-series forecasting for 1-day and 7-day horizons.", "Real-time price data presented through an interactive Streamlit dashboard."],
+    dataset: "TODO: Dataset source not provided.",
+    results: "TODO: Forecast evaluation results not provided.",
+    live: "https://gold-pulse.streamlit.app/",
   },
 ];
 
+const filters = ["All", "Machine Learning & GenAI", "BI & Forecasting", "Data Engineering"] as const;
+const architectureSteps = ["Ingestion", "Cleaning & Features", "ML / Agents", "SHAP & Verification", "Executive Report"];
+
 export const Projects = () => {
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const visibleProjects = useMemo(() => filter === "All" ? projects : projects.filter((project) => project.category === filter), [filter]);
+
   return (
-    <section id="projects" className="py-20 px-4 scroll-mt-20 data-grid">
-      <div className="container max-w-6xl">
-        <div className="text-center mb-14 animate-fade-in space-y-3">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Portfolio</p>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gradient">Featured Projects</h2>
-          <p className="text-muted-foreground text-lg max-w-lg mx-auto">Recent work and data-driven solutions</p>
+    <section id="projects" className="scroll-mt-20 bg-section px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Selected work</p>
+            <h2 className="mt-3 font-heading text-3xl font-semibold sm:text-4xl">Engineering Intelligence Through Projects</h2>
+            <p className="mt-3 text-muted-foreground">Applied analytics, forecasting, machine learning, and GenAI systems.</p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            {filters.map((item) => (
+              <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${filter === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"}`}>
+                {item}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-slide-up">
-          {projects.map((project, index) => {
-            const Icon = project.icon;
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          {visibleProjects.map((project) => {
+            const wide = project.title === "DataPulse AI" || project.title === "GoldPulse";
             return (
-              <div key={index} className={`group glass-card gradient-border flex flex-col overflow-hidden hover:scale-[1.02] ${project.glowColor} transition-smooth`}>
-                <div className={`h-1.5 w-full bg-gradient-to-r ${project.accentColor}`} />
-
-                <div className="p-6 flex flex-col gap-5 flex-1">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${project.accentColor} flex items-center justify-center flex-shrink-0 shadow-lg`}>
-                        <Icon className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-foreground leading-tight">{project.title}</h3>
-                        <p className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em]">Widget {index + 1}</p>
-                      </div>
-                    </div>
-                    <Badge variant="secondary" className="text-xs px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 flex-shrink-0">
-                      {project.status}
-                    </Badge>
+              <article id={`project-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} key={project.title} className={`flex flex-col rounded-xl border border-border bg-card p-5 sm:p-7 ${wide ? "lg:col-span-7" : "lg:col-span-5"}`}>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-xs text-muted-foreground">{project.category}</p>
+                    <h3 className="mt-2 font-heading text-2xl font-semibold">{project.title}</h3>
                   </div>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4 flex-1">{project.description}</p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech, i) => (
-                      <span key={i} className="px-2.5 py-1 text-xs rounded-full border border-border bg-muted/50 text-muted-foreground font-medium font-mono">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.link && (
-                    <Button variant="outline" size="sm" asChild className="w-full mt-auto border-primary/30 hover:border-primary hover:bg-primary/5 hover:shadow-glow transition-smooth group/btn">
-                      <a href={project.link} target="_blank" rel="noopener noreferrer">
-                        <span>{project.link === "#" ? "Coming Soon" : "View Live Project"}</span>
-                        <ExternalLink className="w-3.5 h-3.5 ml-2 group-hover/btn:translate-x-0.5 transition-smooth" />
-                      </a>
-                    </Button>
-                  )}
+                  <span className={`rounded-full px-3 py-1 font-mono text-xs ${project.status === "Deployed" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300"}`}>{project.status}</span>
                 </div>
-              </div>
+                <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">{project.description}</p>
+
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} highlights`}>
+                  {project.metrics.map((metric) => <li key={metric} className="rounded-md border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">{metric}</li>)}
+                </ul>
+
+                <div className="mt-5 grid gap-3 border-y border-border py-3 text-sm sm:grid-cols-2">
+                  <p><span className="font-mono text-xs uppercase text-muted-foreground">Dataset</span><span className="mt-1 block">{project.dataset}</span></p>
+                  <p><span className="font-mono text-xs uppercase text-muted-foreground">Results</span><span className="mt-1 block">{project.results}</span></p>
+                </div>
+
+                <Tabs defaultValue="problem" className="mt-5">
+                  <TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto bg-muted/70 p-1">
+                    <TabsTrigger value="problem" className="text-xs">Problem &amp; Impact</TabsTrigger>
+                    <TabsTrigger value="pipeline" className="text-xs">ML &amp; Pipeline</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="problem" className="mt-4">
+                    <ul className="list-inside list-disc space-y-2 text-sm leading-6 text-muted-foreground">{project.problem.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </TabsContent>
+                  <TabsContent value="pipeline" className="mt-4">
+                    <ul className="list-inside list-disc space-y-2 text-sm leading-6 text-muted-foreground">{project.pipeline.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </TabsContent>
+                </Tabs>
+
+                <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-5">
+                  {project.live ? <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">Live App <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a> : project.architecture && (
+                    <Dialog>
+                      <DialogTrigger asChild><Button variant="outline" size="sm"><Layers3 aria-hidden="true" /> View Architecture</Button></DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>{project.title} · Architecture</DialogTitle>
+                          <DialogDescription>High-level flow based on the project description.</DialogDescription>
+                        </DialogHeader>
+                        <ol className="space-y-3">
+                          {architectureSteps.map((step, index) => <li key={step} className="flex items-center gap-3 rounded-md border border-border bg-muted/40 p-3 text-sm"><span className="font-mono text-xs text-primary">0{index + 1}</span>{step}</li>)}
+                        </ol>
+                      </DialogContent>
+                    </Dialog>
+                  )}
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><GitBranch aria-hidden="true" className="h-3.5 w-3.5" /> GitHub: TODO</span>
+                  {project.architecture && <span className="ml-auto font-mono text-xs text-muted-foreground">Architecture view</span>}
+                </div>
+              </article>
             );
           })}
         </div>
+        <p className="mt-6 font-mono text-xs text-muted-foreground">TODO: Confirm whether AgroClaim or Nexorra should be included; no repository evidence was found.</p>
       </div>
     </section>
   );

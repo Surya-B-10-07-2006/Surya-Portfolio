@@ -1,106 +1,84 @@
-import { Linkedin, Github, Code2, Trophy, Mail, Eye } from "lucide-react";
+import { FormEvent, useState } from "react";
+import { Eye, Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 
-const socialLinks = [
-  {
-    name: "LinkedIn",
-    icon: Linkedin,
-    url: "https://www.linkedin.com/in/surya-b-499669328/",
-    handle: "surya-b-499669328",
-    color: "from-blue-600 to-blue-500",
-    glow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.4)]",
-    desc: "Professional Network",
-  },
-  {
-    name: "GitHub",
-    icon: Github,
-    url: "https://github.com/Surya-B-10-07-2006",
-    handle: "Surya-B-10-07-2006",
-    color: "from-gray-700 to-gray-600",
-    glow: "hover:shadow-[0_0_30px_rgba(100,100,100,0.4)]",
-    desc: "Open Source Projects",
-  },
-  {
-    name: "LeetCode",
-    icon: Code2,
-    url: "https://leetcode.com/u/SURYA_B_2006/",
-    handle: "SURYA_B_2006",
-    color: "from-orange-500 to-yellow-500",
-    glow: "hover:shadow-[0_0_30px_rgba(249,115,22,0.4)]",
-    desc: "Problem Solving",
-  },
-  {
-    name: "HackerRank",
-    icon: Trophy,
-    url: "https://www.hackerrank.com/profile/surya_b2024aids",
-    handle: "surya_b2024aids",
-    color: "from-green-500 to-emerald-500",
-    glow: "hover:shadow-[0_0_30px_rgba(34,197,94,0.4)]",
-    desc: "Coding Challenges",
-  },
-];
+const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 export const Contact = () => {
+  const [sending, setSending] = useState(false);
+  const [formError, setFormError] = useState("");
+  const { toast } = useToast();
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormError("");
+    const form = event.currentTarget;
+    if (!accessKey || accessKey === "TODO") {
+      setFormError("TODO: Configure VITE_WEB3FORMS_ACCESS_KEY in your deployment environment before sending messages.");
+      return;
+    }
+
+    const formData = new FormData(form);
+    setSending(true);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.get("name"),
+          email: formData.get("email"),
+          message: formData.get("message"),
+        }),
+      });
+      const result: { success?: boolean; message?: string } = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "The message could not be sent.");
+
+      toast({ title: "Message sent", description: "Thanks for reaching out. I’ll get back to you soon." });
+      form.reset();
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "The message could not be sent. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
-    <section id="contact" className="py-20 px-4 scroll-mt-20 section-alt data-grid">
-      <div className="container max-w-5xl">
-        {/* CTA Header */}
-        <div className="text-center mb-14 animate-fade-in space-y-4">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Get In Touch</p>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gradient">Let's Connect</h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed">
-            I'm actively looking for opportunities in Data Analytics and Business Intelligence.
-            Let's build something data-driven together.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Button variant="gradient" size="lg" className="shadow-glow-cyan font-semibold w-full sm:w-auto" asChild>
-              <a href="mailto:surya.b2024aids@sece.ac.in">
-                <Mail className="w-4 h-4" />
-                Send Email
-              </a>
-            </Button>
-            <Button variant="outline" size="lg" className="border-primary/40 hover:border-primary hover:shadow-glow transition-smooth font-semibold w-full sm:w-auto" asChild>
-              <a href="/Surya_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                <Eye className="w-4 h-4" />
-                View Resume
-              </a>
-            </Button>
-          </div>
-        </div>
+    <section id="contact" className="scroll-mt-20 px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 lg:grid-cols-[1fr_0.85fr]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Contact</p>
+            <h2 className="mt-3 max-w-2xl font-heading text-3xl font-semibold leading-tight sm:text-5xl">Have a Data Problem? Let’s Turn It Into an Opportunity.</h2>
+            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">I’m actively looking for opportunities in Data Analytics and Business Intelligence. Let’s build something data-driven together.</p>
+            <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-sm text-emerald-700 dark:text-emerald-300"><span className="glow-dot" /> Open to full-time and internship opportunities</p>
 
-        {/* Social Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-slide-up">
-          {socialLinks.map((link, index) => {
-            const Icon = link.icon;
-            return (
-              <a
-                key={index}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group glass-card gradient-border p-6 flex flex-col items-center text-center gap-4 hover:scale-105 ${link.glow} transition-smooth`}
-              >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${link.color} flex items-center justify-center shadow-lg group-hover:shadow-glow transition-smooth`}>
-                  <Icon className="w-7 h-7 text-white" />
-                </div>
-                <div className="space-y-1">
-                  <p className="font-bold text-foreground group-hover:text-primary transition-smooth">{link.name}</p>
-                  <p className="text-xs text-muted-foreground">{link.desc}</p>
-                </div>
-                <span className="text-xs text-primary/70 truncate w-full text-center font-mono">
-                  @{link.handle}
-                </span>
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Availability badge */}
-        <div className="mt-12 text-center animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/30 bg-primary/5 text-sm text-foreground/70">
-            <span className="glow-dot" />
-            <span>Open to <span className="text-primary font-semibold">full-time</span> and <span className="text-primary font-semibold">internship</span> opportunities</span>
+            <div className="mt-8 space-y-3">
+              <a href="mailto:surya.b2024aids@sece.ac.in" className="flex items-center gap-3 text-sm hover:text-primary"><Mail aria-hidden="true" className="h-4 w-4" /> surya.b2024aids@sece.ac.in</a>
+              <a href="tel:+918189840977" className="flex items-center gap-3 text-sm hover:text-primary"><Phone aria-hidden="true" className="h-4 w-4" /> +91 8189840977</a>
+              <p className="flex items-center gap-3 text-sm text-muted-foreground">Coimbatore, Tamil Nadu</p>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild variant="outline"><a href="https://www.linkedin.com/in/surya-b-499669328/" target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /> LinkedIn</a></Button>
+              <Button asChild variant="outline"><a href="https://github.com/Surya-B-10-07-2006" target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" /> GitHub</a></Button>
+              <Button asChild>
+                <a href="/Surya_Resume.pdf" target="_blank" rel="noopener noreferrer"><Eye aria-hidden="true" /> View Resume</a>
+              </Button>
+            </div>
           </div>
+
+          <form onSubmit={handleSubmit} className="rounded-xl border border-border bg-card p-5 sm:p-7">
+            <div className="mb-6"><h3 className="font-heading text-xl font-semibold">Send a message</h3><p className="mt-1 text-sm text-muted-foreground">Fields marked required must be filled out.</p></div>
+            <label className="mb-4 block text-sm font-medium">Name<Input name="name" autoComplete="name" required maxLength={120} className="mt-2" /></label>
+            <label className="mb-4 block text-sm font-medium">Email<Input name="email" type="email" autoComplete="email" required maxLength={254} className="mt-2" /></label>
+            <label className="mb-4 block text-sm font-medium">Message<Textarea name="message" required maxLength={5000} rows={5} className="mt-2 resize-y" /></label>
+            {formError && <p role="alert" className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{formError}</p>}
+            {!accessKey || accessKey === "TODO" ? <p className="mb-4 text-xs text-muted-foreground">TODO: Add a Web3Forms access key to the deployment environment.</p> : null}
+            <Button type="submit" disabled={sending || !accessKey || accessKey === "TODO"} className="w-full">{sending ? "Sending…" : "Send message"} <Send aria-hidden="true" /></Button>
+          </form>
         </div>
       </div>
     </section>

@@ -1,114 +1,70 @@
+import { ArrowDownRight, Eye, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, Phone, MapPin, Eye, BarChart2, Database, Brain, TrendingUp } from "lucide-react";
-import profileImage from "@/assets/profile.jpg";
 
-const floatingMetrics = [
-  { icon: BarChart2, label: "Power BI", value: "Dashboards", color: "text-cyan-400" },
-  { icon: Database, label: "SQL", value: "Analytics", color: "text-blue-400" },
-  { icon: Brain, label: "Python", value: "ML / AI", color: "text-purple-400" },
-  { icon: TrendingUp, label: "Tableau", value: "Insights", color: "text-teal-400" },
+const nodes = [
+  [6, 25], [13, 61], [24, 38], [31, 72], [44, 21], [52, 48], [62, 16], [68, 69], [79, 37], [89, 58], [96, 25],
 ];
 
-export const Hero = () => {
-  return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-4 py-24 analytics-hero data-grid relative overflow-hidden">
-      <div className="absolute inset-0 opacity-40 pointer-events-none">
-        <div className="absolute inset-x-0 top-10 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
-        <div className="absolute left-[15%] top-[18%] w-40 h-40 rounded-full border border-cyan-400/10 animate-pulse" />
-        <div className="absolute right-[18%] top-[32%] w-56 h-56 rounded-full border border-purple-400/10 animate-pulse" />
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none">
-          <path d="M120 620 C 240 520, 320 690, 450 560 S 690 460, 820 520 S 1020 590, 1110 420" stroke="rgba(45,212,191,0.25)" strokeWidth="2" strokeDasharray="8 10" />
-          <path d="M140 200 C 260 140, 380 300, 500 220 S 760 120, 900 240 S 1040 330, 1140 180" stroke="rgba(167,139,250,0.22)" strokeWidth="2" strokeDasharray="6 10" />
-          <circle cx="450" cy="560" r="5" fill="rgba(45,212,191,0.8)" />
-          <circle cx="820" cy="520" r="5" fill="rgba(251,191,36,0.85)" />
-          <circle cx="900" cy="240" r="5" fill="rgba(167,139,250,0.85)" />
-        </svg>
-      </div>
+export const Hero = () => (
+  <section id="home" className="relative flex min-h-[92vh] scroll-mt-20 items-center overflow-hidden px-4 pb-20 pt-32 sm:px-6">
+    <div aria-hidden="true" className="data-grid absolute inset-0 opacity-60" />
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-35" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <g stroke="currentColor" className="text-primary" strokeWidth="0.12">
+        {nodes.slice(0, -1).map(([x, y], i) => <line key={`line-${i}`} x1={`${x}%`} y1={`${y}%`} x2={`${nodes[i + 1][0]}%`} y2={`${nodes[i + 1][1]}%`} />)}
+      </g>
+      {nodes.map(([x, y], i) => <circle key={`node-${i}`} cx={`${x}%`} cy={`${y}%`} r="0.45" fill="currentColor" className={i % 3 === 0 ? "text-emerald-500" : "text-primary"} />)}
+    </svg>
 
-      <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-cyan-500/5 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-purple-500/5 blur-3xl pointer-events-none" />
-
-      <div className="container max-w-6xl relative z-10">
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <div className="animate-fade-in space-y-7">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-sm text-cyan-400 font-medium">
-              <span className="glow-dot" />
-              Available for Opportunities
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight text-gradient leading-none">Surya B</h1>
-              <h2 className="text-xl md:text-2xl font-semibold text-foreground/70">Data Analytics & Business Intelligence Enthusiast</h2>
-            </div>
-
-            <p className="text-base md:text-lg text-foreground/60 leading-relaxed max-w-lg">
-              Aspiring Data Analyst & Data Scientist with strong foundation in SQL, Excel, Power BI, and Python.
-              Passionate about transforming raw data into actionable insights and intelligent solutions.
-            </p>
-
-            <div className="grid sm:grid-cols-3 gap-3 text-sm text-muted-foreground max-w-2xl">
-              <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-card/50 px-3 py-2">
-                <MapPin className="w-4 h-4 text-cyan-400" />
-                <span>Coimbatore</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-card/50 px-3 py-2">
-                <Phone className="w-4 h-4 text-cyan-400" />
-                <span>8189840977</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-card/50 px-3 py-2">
-                <Mail className="w-4 h-4 text-cyan-400" />
-                <span>surya.b2024aids@sece.ac.in</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Button variant="gradient" size="lg" className="shadow-glow-cyan font-semibold" asChild>
-                <a href="#contact">Get In Touch</a>
-              </Button>
-              <Button variant="outline" size="lg" className="border-primary/40 hover:border-primary hover:shadow-glow transition-smooth font-semibold" asChild>
-                <a href="/Surya_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                  <Eye className="w-4 h-4" />
-                  View CV
-                </a>
-              </Button>
-            </div>
-
-            <div className="flex gap-3 pt-1">
-              <a href="https://www.linkedin.com/in/surya-b-499669328/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-lg border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:shadow-glow transition-smooth">
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a href="https://github.com/Surya-B-10-07-2006" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-10 h-10 rounded-lg border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:shadow-glow transition-smooth">
-                <Github className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          <div className="animate-slide-up flex justify-center lg:justify-end relative">
-            <div className="relative w-72 h-72 md:w-80 md:h-80">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-purple-500/20 blur-2xl animate-pulse-glow" />
-              <div className="absolute inset-3 rounded-full border border-cyan-400/20 animate-spin-slow" />
-              <div className="absolute inset-4 rounded-full overflow-hidden border-2 border-cyan-400/30 shadow-glow">
-                <img src={profileImage} alt="Surya B - Data Analytics Professional" className="w-full h-full object-cover" />
-              </div>
-              <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full gradient-primary animate-pulse-glow" />
-              <div className="absolute -bottom-3 -left-3 w-5 h-5 rounded-full bg-purple-500/70 animate-pulse" />
-            </div>
-
-            <div className="absolute -left-4 top-4 grid grid-cols-2 gap-2 w-44">
-              {floatingMetrics.map((m, i) => {
-                const Icon = m.icon;
-                return (
-                  <div key={i} className="glass-card p-3 text-center space-y-1 animate-float hover:shadow-glow transition-smooth" style={{ animationDelay: `${i * 0.4}s` }}>
-                    <Icon className={`w-5 h-5 mx-auto ${m.color}`} />
-                    <p className="text-xs font-semibold text-foreground/80 font-mono">{m.label}</p>
-                    <p className="text-xs text-muted-foreground">{m.value}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+    <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="max-w-3xl">
+        <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="glow-dot" /> Available for opportunities
+        </p>
+        <p className="mb-4 font-mono text-sm uppercase tracking-[0.18em] text-primary">Data Intelligence &amp; Applied AI</p>
+        <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
+          Transforming Data Into Insights. <span className="text-primary">Building Intelligence Into Decisions.</span>
+        </h1>
+        <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+          Exploring the intersection of Data Science, Machine Learning, Data Analytics and Business Intelligence to solve real-world problems through intelligent, data-driven solutions.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <a href="#projects">Explore My Work <ArrowDownRight aria-hidden="true" /></a>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <a href="/Surya_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <Eye aria-hidden="true" /> View CV
+            </a>
+          </Button>
+          <a aria-label="GitHub profile" href="https://github.com/Surya-B-10-07-2006" target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground">
+            <Github aria-hidden="true" className="h-5 w-5" />
+          </a>
+          <a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/surya-b-499669328/" target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground">
+            <Linkedin aria-hidden="true" className="h-5 w-5" />
+          </a>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <aside className="rounded-xl border border-border bg-card/90 p-5 shadow-sm sm:p-7" aria-label="Current focus">
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Current focus</p>
+            <h2 className="mt-1 font-heading text-xl font-semibold">Building applied intelligence</h2>
+          </div>
+          <span className="font-mono text-xs text-muted-foreground">FOCUS_02</span>
+        </div>
+        <div className="divide-y divide-border">
+          <a href="#projects" className="flex items-start justify-between gap-4 py-5 hover:text-primary">
+            <span><span className="block font-semibold text-foreground">InsightX</span><span className="mt-1 block text-sm text-muted-foreground">Risk intelligence · ML + explainability</span></span>
+            <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-700 dark:text-amber-300">In development</span>
+          </a>
+          <a href="#projects" className="flex items-start justify-between gap-4 py-5 hover:text-primary">
+            <span><span className="block font-semibold text-foreground">Powerleau</span><span className="mt-1 block text-sm text-muted-foreground">Multi-agent analytics · BI workflows</span></span>
+            <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-700 dark:text-amber-300">In development</span>
+          </a>
+        </div>
+        <p className="font-mono text-xs text-muted-foreground">Data → Models → Decisions</p>
+      </aside>
+    </div>
+  </section>
+);

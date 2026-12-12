@@ -1,10 +1,14 @@
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
+import { Perspective } from "@/components/Perspective";
 import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
+import { VisualIntelligence } from "@/components/VisualIntelligence";
+import { Workflow } from "@/components/Workflow";
+import { BusinessIntelligence } from "@/components/BusinessIntelligence";
 import { Education } from "@/components/Education";
 import { Interests } from "@/components/Interests";
+import { GitHubActivity } from "@/components/GitHubActivity";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { ArrowUp } from "lucide-react";
@@ -22,21 +26,19 @@ const Index = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <div className="min-h-screen bg-background relative overflow-x-hidden">
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 data-grid opacity-40" />
-        <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-cyan-500/3 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-purple-500/3 rounded-full blur-3xl" />
-      </div>
-
+    <div className="relative min-h-screen overflow-x-hidden bg-background">
       <Navigation />
-      <main className="relative z-10">
+      <main>
         <Hero />
-        <Stats />
-        <Skills />
+        <Perspective />
         <Projects />
+        <VisualIntelligence />
+        <Skills />
+        <Workflow />
+        <BusinessIntelligence />
         <Education />
         <Interests />
+        <GitHubActivity />
         <Contact />
       </main>
       <Footer />
@@ -45,7 +47,7 @@ const Index = () => {
         <button
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-8 right-8 z-40 w-11 h-11 rounded-xl gradient-primary shadow-glow-cyan hover:shadow-glow hover:scale-110 transition-smooth flex items-center justify-center animate-fade-in"
+          className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:border-primary hover:text-primary"
         >
           <ArrowUp className="w-5 h-5 text-white" />
         </button>
