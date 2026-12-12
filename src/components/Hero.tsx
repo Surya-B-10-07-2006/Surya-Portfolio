@@ -1,20 +1,14 @@
+import { lazy, Suspense } from "react";
 import { ArrowDownRight, Eye, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { heroProfileImage } from "@/config/images";
 
-const nodes = [
-  [6, 25], [13, 61], [24, 38], [31, 72], [44, 21], [52, 48], [62, 16], [68, 69], [79, 37], [89, 58], [96, 25],
-];
+const HeroAnalyticsVisual = lazy(() => import("@/components/HeroAnalyticsVisual").then(({ HeroAnalyticsVisual: Component }) => ({ default: Component })));
 
-export const Hero = () => (
+export const Hero = () => {
+  return (
   <section id="home" className="relative flex min-h-[92vh] scroll-mt-20 items-center overflow-hidden px-4 pb-20 pt-32 sm:px-6">
-    <div aria-hidden="true" className="data-grid absolute inset-0 opacity-60" />
-    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-35" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <g stroke="currentColor" className="text-primary" strokeWidth="0.12">
-        {nodes.slice(0, -1).map(([x, y], i) => <line key={`line-${i}`} x1={`${x}%`} y1={`${y}%`} x2={`${nodes[i + 1][0]}%`} y2={`${nodes[i + 1][1]}%`} />)}
-      </g>
-      {nodes.map(([x, y], i) => <circle key={`node-${i}`} cx={`${x}%`} cy={`${y}%`} r="0.45" fill="currentColor" className={i % 3 === 0 ? "text-emerald-500" : "text-primary"} />)}
-    </svg>
-
+    <div aria-hidden="true" className="data-grid absolute inset-0 opacity-35" />
     <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
       <div className="max-w-3xl">
         <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
@@ -45,26 +39,15 @@ export const Hero = () => (
         </div>
       </div>
 
-      <aside className="rounded-xl border border-border bg-card/90 p-5 shadow-sm sm:p-7" aria-label="Current focus">
-        <div className="flex items-center justify-between border-b border-border pb-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Current focus</p>
-            <h2 className="mt-1 font-heading text-xl font-semibold">Building applied intelligence</h2>
-          </div>
-          <span className="font-mono text-xs text-muted-foreground">FOCUS_02</span>
+      <div className="hero-visual-column">
+        <div className="hero-portrait">
+          <img src={heroProfileImage} alt="Portrait of Surya B" />
         </div>
-        <div className="divide-y divide-border">
-          <a href="#projects" className="flex items-start justify-between gap-4 py-5 hover:text-primary">
-            <span><span className="block font-semibold text-foreground">InsightX</span><span className="mt-1 block text-sm text-muted-foreground">Risk intelligence · ML + explainability</span></span>
-            <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-700 dark:text-amber-300">In development</span>
-          </a>
-          <a href="#projects" className="flex items-start justify-between gap-4 py-5 hover:text-primary">
-            <span><span className="block font-semibold text-foreground">Powerleau</span><span className="mt-1 block text-sm text-muted-foreground">Multi-agent analytics · BI workflows</span></span>
-            <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-700 dark:text-amber-300">In development</span>
-          </a>
-        </div>
-        <p className="font-mono text-xs text-muted-foreground">Data → Models → Decisions</p>
-      </aside>
+        <Suspense fallback={<div className="hero-analytics-scene" aria-label="Loading analytics illustration" />}>
+          <HeroAnalyticsVisual />
+        </Suspense>
+      </div>
     </div>
   </section>
-);
+  );
+};

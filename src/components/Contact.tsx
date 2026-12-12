@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { contactProfileImage } from "@/config/images";
 
 const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
@@ -52,7 +53,13 @@ export const Contact = () => {
         <div className="grid gap-10 lg:grid-cols-[1fr_0.85fr]">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Contact</p>
-            <h2 className="mt-3 max-w-2xl font-heading text-3xl font-semibold leading-tight sm:text-5xl">Have a Data Problem? Let’s Turn It Into an Opportunity.</h2>
+            <div className="mt-3 flex items-start gap-6">
+              <div className="min-w-0 flex-1">
+                <h2 className="font-heading text-3xl font-semibold leading-tight sm:text-5xl">Let&apos;s Connect</h2>
+                <p className="mt-3 max-w-2xl font-heading text-xl font-medium leading-snug text-foreground sm:text-2xl">Have a Data Problem? Let’s Turn It Into an Opportunity.</p>
+              </div>
+              <img src={contactProfileImage} alt="Surya B, full-length portrait" className="hidden max-h-72 w-36 shrink-0 rounded-xl border border-cyan-500 object-cover object-top lg:block xl:w-44" />
+            </div>
             <p className="mt-5 max-w-xl leading-7 text-muted-foreground">I’m actively looking for opportunities in Data Analytics and Business Intelligence. Let’s build something data-driven together.</p>
             <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-sm text-emerald-700 dark:text-emerald-300"><span className="glow-dot" /> Open to full-time and internship opportunities</p>
 

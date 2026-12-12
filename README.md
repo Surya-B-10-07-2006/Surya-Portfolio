@@ -32,7 +32,6 @@ React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, L
 │   │   └── profile.jpg
 │   ├── components/
 │   │   ├── ui/
-│   │   ├── BusinessIntelligence.tsx
 │   │   ├── Contact.tsx
 │   │   ├── Education.tsx
 │   │   ├── GitHubActivity.tsx
@@ -42,7 +41,6 @@ React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, L
 │   │   ├── Perspective.tsx
 │   │   ├── Projects.tsx
 │   │   ├── Skills.tsx
-│   │   ├── VisualIntelligence.tsx
 │   │   └── Workflow.tsx
 │   ├── hooks/
 │   ├── lib/

@@ -12,6 +12,11 @@ type Repository = {
 
 const cacheKey = "surya-public-repositories";
 const profileUrl = "https://github.com/Surya-B-10-07-2006";
+const showcasedRepositories = new Set(["DataPulse-AI", "InsightX", "Powerleau", "Surya-Portfolio", "GoldPulse"]);
+
+function visibleRepositories(repositories: Repository[]): Repository[] {
+  return repositories.filter((repo) => showcasedRepositories.has(repo.name));
+}
 
 function readCache(): Repository[] | null {
   try {
@@ -38,7 +43,7 @@ export const GitHubActivity = () => {
   useEffect(() => {
     const cached = readCache();
     if (cached?.length) {
-      setRepositories(cached.slice(0, 6));
+      setRepositories(visibleRepositories(cached).slice(0, 6));
       setUsingCache(true);
     }
 
@@ -52,11 +57,12 @@ export const GitHubActivity = () => {
           typeof repo.id === "number" && typeof repo.name === "string" &&
           typeof repo.html_url === "string" && typeof repo.updated_at === "string",
         );
-        setRepositories(repos);
+        const visibleRepos = visibleRepositories(repos);
+        setRepositories(visibleRepos);
         setUsingCache(false);
         setError("");
         try {
-          localStorage.setItem(cacheKey, JSON.stringify(repos));
+          localStorage.setItem(cacheKey, JSON.stringify(visibleRepos));
         } catch (storageError) {
           console.warn("Could not cache the repository list.", storageError);
         }

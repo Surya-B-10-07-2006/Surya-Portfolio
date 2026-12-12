@@ -72,6 +72,12 @@ const projects: Project[] = [
 ];
 
 const filters = ["All", "Machine Learning & GenAI", "BI & Forecasting", "Data Engineering"] as const;
+const filterCounts: Record<(typeof filters)[number], number> = {
+  All: projects.length,
+  "Machine Learning & GenAI": projects.filter((project) => project.category === "Machine Learning & GenAI").length,
+  "BI & Forecasting": projects.filter((project) => project.category === "BI & Forecasting").length,
+  "Data Engineering": projects.filter((project) => project.category === "Data Engineering").length,
+};
 const architectureSteps = ["Ingestion", "Cleaning & Features", "ML / Agents", "SHAP & Verification", "Executive Report"];
 
 export const Projects = () => {
@@ -90,7 +96,7 @@ export const Projects = () => {
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
             {filters.map((item) => (
               <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${filter === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"}`}>
-                {item}
+                {item} <span className="ml-1 font-mono opacity-75">{filterCounts[item]}</span>
               </button>
             ))}
           </div>
@@ -154,7 +160,7 @@ export const Projects = () => {
             );
           })}
         </div>
-        <p className="mt-6 font-mono text-xs text-muted-foreground">TODO: Confirm whether AgroClaim or Nexorra should be included; no repository evidence was found.</p>
+        <p className="mt-6 font-mono text-xs text-muted-foreground">TODO: Confirm whether AgroClaim should be included; no repository evidence was found.</p>
       </div>
     </section>
   );
