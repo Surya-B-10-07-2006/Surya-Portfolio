@@ -15,7 +15,7 @@ https://surya-b.netlify.app
 
 ## Tech stack
 
-React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, Lucide React, and next-themes.
+React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, Lucide React, and next-themes.
 
 ## Project structure
 
@@ -34,7 +34,7 @@ React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, L
 │   │   ├── ui/
 │   │   ├── Contact.tsx
 │   │   ├── Education.tsx
-│   │   ├── GitHubActivity.tsx
+│   │   ├── CodingProfiles.tsx
 │   │   ├── Hero.tsx
 │   │   ├── Interests.tsx
 │   │   ├── Navigation.tsx

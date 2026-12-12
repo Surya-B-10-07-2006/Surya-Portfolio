@@ -12,7 +12,7 @@ export const ThemeToggle = () => {
   }, []);
 
   if (!mounted) {
-    return <Button variant="ghost" size="icon" className="w-10 h-10" />;
+    return <Button data-magnetic variant="ghost" size="icon" aria-label="Toggle theme" className="w-10 h-10" />;
   }
 
   const toggleTheme = () => {
@@ -27,6 +27,7 @@ export const ThemeToggle = () => {
 
   return (
     <Button
+      data-magnetic
       variant="ghost"
       size="icon"
       onClick={toggleTheme}

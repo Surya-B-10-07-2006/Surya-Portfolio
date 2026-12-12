@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { DomainVisual } from "@/components/DomainVisual";
 
 type Project = {
   title: string;
@@ -29,8 +30,8 @@ const projects: Project[] = [
     metrics: ["10,000+ records profiled", "~80% less manual preparation", "Natural-language data layer"],
     problem: ["Manual data preparation can slow analysis.", "A plain-language workflow makes common data transformations more accessible."],
     pipeline: ["CSV and Excel upload with cleaning and validation.", "Pandas-powered transformations guided by natural-language requests and Groq."],
-    dataset: "TODO: Dataset details not provided.",
-    results: "TODO: Project evaluation results not provided.",
+    dataset: "Dataset details not provided.",
+    results: "Project evaluation results not provided.",
     live: "https://data-pulse-ai.streamlit.app/",
   },
   {
@@ -41,8 +42,8 @@ const projects: Project[] = [
     metrics: ["Up to 80% accuracy on evaluated tasks", "6+ project-health dimensions", "SHAP + Groq"],
     problem: ["Project risks can be distributed across reports, repositories, and delivery signals.", "Decision-makers need interpretable risk drivers, not just model outputs."],
     pipeline: ["Ingest PHR reports and GitHub repositories; clean, engineer features, and profile project risk.", "XGBoost, Random Forest, clustering, forecasting, SHAP explainability, and a Groq-powered decision layer."],
-    dataset: "TODO: Dataset details not provided.",
-    results: "TODO: Evaluation details and source for reported accuracy need confirmation.",
+    dataset: "Dataset details not provided.",
+    results: "Evaluation details and source for reported accuracy need confirmation.",
     architecture: true,
   },
   {
@@ -53,8 +54,8 @@ const projects: Project[] = [
     metrics: ["3 AI agents: Data Analyst, Data Science, BI", "4+ file formats", "SHAP"],
     problem: ["Exploration and reporting across datasets can require repetitive manual work.", "Generated recommendations need links to source data, computation, and evidence."],
     pipeline: ["Specialized analytics agents coordinate ingestion, cleaning, EDA, and automated ML workflows.", "Verified Intelligence combines Python computation, Groq reasoning, Tavily evidence retrieval, and SHAP explainability."],
-    dataset: "TODO: Dataset details not provided.",
-    results: "TODO: Evaluation results not provided.",
+    dataset: "Dataset details not provided.",
+    results: "Evaluation results not provided.",
     architecture: true,
   },
   {
@@ -65,8 +66,8 @@ const projects: Project[] = [
     metrics: ["1-day and 7-day ARIMA forecasts", "Multi-currency"],
     problem: ["Precious-metal prices need clear, accessible trend exploration.", "Forecast views help compare short-term and weekly projections."],
     pipeline: ["ARIMA time-series forecasting for 1-day and 7-day horizons.", "Real-time price data presented through an interactive Streamlit dashboard."],
-    dataset: "TODO: Dataset source not provided.",
-    results: "TODO: Forecast evaluation results not provided.",
+    dataset: "Dataset source not provided.",
+    results: "Forecast evaluation results not provided.",
     live: "https://gold-pulse.streamlit.app/",
   },
 ];
@@ -102,11 +103,15 @@ export const Projects = () => {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-12">
-          {visibleProjects.map((project) => {
-            const wide = project.title === "DataPulse AI" || project.title === "GoldPulse";
+        <div className="card-grid mt-10 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visibleProjects.map((project, index) => {
+            const accent = project.category === "Machine Learning & GenAI" ? "violet" : project.category === "BI & Forecasting" ? "cyan" : "emerald";
+            const visual = project.category === "Machine Learning & GenAI" ? "cube" : project.category === "BI & Forecasting" ? "bars" : "network";
+            const wideCard = visibleProjects.length === 4 && index === visibleProjects.length - 1;
             return (
-              <article id={`project-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} key={project.title} className={`flex flex-col rounded-xl border border-border bg-card p-5 sm:p-7 ${wide ? "lg:col-span-7" : "lg:col-span-5"}`}>
+              <article data-card data-magnetic data-accent={accent} data-visual={visual} id={`project-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} key={project.title} className={`flex flex-col rounded-xl border border-border bg-card p-5 sm:p-7 ${wideCard ? "lg:col-span-3" : ""}`}>
+                <div className={wideCard ? "lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)] lg:items-center lg:gap-8" : ""}>
+                  <div className="min-w-0">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <p className="font-mono text-xs text-muted-foreground">{project.category}</p>
@@ -137,6 +142,13 @@ export const Projects = () => {
                     <ul className="list-inside list-disc space-y-2 text-sm leading-6 text-muted-foreground">{project.pipeline.map((item) => <li key={item}>{item}</li>)}</ul>
                   </TabsContent>
                 </Tabs>
+                  </div>
+                  {wideCard && (
+                    <div className="mt-5 lg:mt-0">
+                      <DomainVisual kind={project.category === "Machine Learning & GenAI" ? "machine-learning" : project.category === "BI & Forecasting" ? "business-intelligence" : "analytics"} />
+                    </div>
+                  )}
+                </div>
 
                 <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-5">
                   {project.live ? <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">Live App <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a> : project.architecture && (
@@ -153,14 +165,14 @@ export const Projects = () => {
                       </DialogContent>
                     </Dialog>
                   )}
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><GitBranch aria-hidden="true" className="h-3.5 w-3.5" /> GitHub: TODO</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><GitBranch aria-hidden="true" className="h-3.5 w-3.5" /> GitHub link not provided</span>
                   {project.architecture && <span className="ml-auto font-mono text-xs text-muted-foreground">Architecture view</span>}
                 </div>
               </article>
             );
           })}
         </div>
-        <p className="mt-6 font-mono text-xs text-muted-foreground">TODO: Confirm whether AgroClaim should be included; no repository evidence was found.</p>
+        <p className="mt-6 font-mono text-xs text-muted-foreground">AgroClaim is not included; no repository evidence was found.</p>
       </div>
     </section>
   );

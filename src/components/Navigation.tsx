@@ -8,8 +8,7 @@ const navItems = [
   { label: "About", href: "#about" },
   { label: "Expertise", href: "#expertise" },
   { label: "Projects", href: "#projects" },
-  { label: "Journey", href: "#journey" },
-  { label: "Activity", href: "#activity" },
+  { label: "Coding", href: "#coding" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -35,7 +34,7 @@ export const Navigation = () => {
 
         <div className="flex items-center gap-1 xl:hidden">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button data-magnetic variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </Button>
         </div>

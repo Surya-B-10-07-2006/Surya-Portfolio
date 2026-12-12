@@ -5,7 +5,6 @@ import { aboutProfileImage } from "@/config/images";
 const highlights = [
   "B.Tech AI & Data Science, Sri Eshwar College of Engineering (2024–2028), CGPA 7.35",
   "Data Engineering internship at CodeBoosters (2026)",
-  "Finalist, India Innovates 2026",
 ];
 
 export const About = () => (
@@ -14,6 +13,7 @@ export const About = () => (
       <img
         src={aboutProfileImage}
         alt="Surya B, Data Analytics and Data Science"
+        data-magnetic
         className="mx-auto aspect-[4/5] w-full max-w-[320px] rounded-2xl border-2 border-cyan-500 object-cover object-top lg:mx-0 lg:max-h-[430px]"
       />
       <div>
