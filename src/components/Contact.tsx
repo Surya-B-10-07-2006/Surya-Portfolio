@@ -1,4 +1,4 @@
-import { Linkedin, Github, Code2, Trophy, Mail, ArrowRight } from "lucide-react";
+import { Linkedin, Github, Code2, Trophy, Mail, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const socialLinks = [
@@ -60,9 +60,9 @@ export const Contact = () => {
               </a>
             </Button>
             <Button variant="outline" size="lg" className="border-primary/40 hover:border-primary hover:shadow-glow transition-smooth font-semibold w-full sm:w-auto" asChild>
-              <a href="/Surya_Resume.pdf" download="Surya_B_Resume.pdf">
+              <a href="/Surya_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <Eye className="w-4 h-4" />
                 View Resume
-                <ArrowRight className="w-4 h-4" />
               </a>
             </Button>
           </div>

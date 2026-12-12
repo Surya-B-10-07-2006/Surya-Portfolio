@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, Phone, MapPin, Download, BarChart2, Database, Brain, TrendingUp } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin, Eye, BarChart2, Database, Brain, TrendingUp } from "lucide-react";
 import profileImage from "@/assets/profile.jpg";
 
 const floatingMetrics = [
@@ -67,7 +67,7 @@ export const Hero = () => {
               </Button>
               <Button variant="outline" size="lg" className="border-primary/40 hover:border-primary hover:shadow-glow transition-smooth font-semibold" asChild>
                 <a href="/Surya_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                  <Download className="w-4 h-4" />
+                  <Eye className="w-4 h-4" />
                   View CV
                 </a>
               </Button>
