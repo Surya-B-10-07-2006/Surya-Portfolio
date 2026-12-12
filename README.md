@@ -1,131 +1,90 @@
-# Surya B - Data Analytics Portfolio
+# Surya B | Portfolio
 
-A modern, responsive portfolio website showcasing my skills and projects in Data Analytics, Business Intelligence, and Data Science.
+Portfolio of Surya B, B.Tech AI & Data Science student focused on data analytics, data science, and business intelligence.
 
-## 🚀 Features
+## Live site
 
-- **Modern Design**: Clean, professional interface with dark/light theme support
-- **Responsive Layout**: Optimized for all devices and screen sizes
-- **Interactive Components**: Smooth animations and hover effects
-- **Contact Form**: Built-in contact form with validation
-- **Social Integration**: Links to LinkedIn, GitHub, LeetCode, and HackerRank
-- **Project Showcase**: Detailed project cards with technology stacks
-- **Skills Section**: Comprehensive skills and expertise display
+https://surya-b.netlify.app
 
-## 🛠️ Tech Stack
+## Highlights
 
-- **Frontend**: React 18, TypeScript, Tailwind CSS
-- **UI Components**: Radix UI primitives with custom styling
-- **Build Tool**: Vite
-- **Icons**: Lucide React
-- **Routing**: React Router DOM
-- **Theme**: Next Themes for dark/light mode
+- Data analytics projects and skills
+- Data science interests and work
+- Business intelligence focus
+- Machine learning projects and skills
 
-## 📦 Installation
+## Tech stack
 
-1. Clone the repository:
-```bash
-git clone <your-repo-url>
-cd surya-portfolio
+React, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, TanStack Query, Lucide React, and next-themes.
+
+## Project structure
+
+```text
+.
+├── public/
+│   ├── Mern Intern Certificate.pdf
+│   ├── Surya_Resume.pdf
+│   ├── logo.svg
+│   ├── placeholder.svg
+│   └── robots.txt
+├── src/
+│   ├── assets/
+│   │   └── profile.jpg
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── Contact.tsx
+│   │   ├── Hero.tsx
+│   │   └── Projects.tsx
+│   ├── hooks/
+│   ├── lib/
+│   │   └── utils.ts
+│   ├── pages/
+│   │   ├── Index.tsx
+│   │   └── NotFound.tsx
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .gitignore
+├── components.json
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+├── tailwind.config.ts
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
-2. Install dependencies:
+## Getting started
+
 ```bash
+git clone https://github.com/Surya-B-10-07-2006/Surya-Portfolio.git
+cd Surya-Portfolio
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-4. Open your browser and visit `http://localhost:8080`
-
-## 🚀 Deployment
-
-The portfolio is designed to be easily deployable to various platforms:
-
-- **Netlify**: Connect your GitHub repository for automatic deployments
-- **Vercel**: Deploy with zero configuration
-- **GitHub Pages**: Use the build command and deploy to GitHub Pages
-
-### Build for Production
+Build for production with:
 
 ```bash
 npm run build
 ```
 
-The built files will be in the `dist` directory, ready for deployment.
+## Deployment
 
-## 📁 Project Structure
+Hosted on Netlify and deployed from the `main` branch.
 
-```
-src/
-├── components/          # Reusable UI components
-│   ├── ui/             # Base UI components (buttons, cards, etc.)
-│   ├── Hero.tsx        # Landing section
-│   ├── Skills.tsx      # Skills showcase
-│   ├── Projects.tsx    # Project portfolio
-│   ├── Education.tsx   # Education and certifications
-│   ├── Contact.tsx     # Contact information
-│   └── Footer.tsx      # Footer with contact form
-├── pages/              # Page components
-├── hooks/              # Custom React hooks
-├── lib/                # Utility functions
-└── assets/             # Static assets
-```
+## Contact and links
 
-## 🎨 Customization
+- Email: [surya.b2024aids@sece.ac.in](mailto:surya.b2024aids@sece.ac.in)
+- LinkedIn: [Surya B](https://www.linkedin.com/in/surya-b-499669328/)
+- GitHub: [Surya-B-10-07-2006](https://github.com/Surya-B-10-07-2006)
+- LeetCode: [SURYA_B_2006](https://leetcode.com/u/SURYA_B_2006/)
+- HackerRank: [surya_b2024aids](https://www.hackerrank.com/profile/surya_b2024aids)
 
-### Personal Information
-Update your personal details in the following components:
-- `src/components/Hero.tsx` - Name, title, description, contact info
-- `src/components/Contact.tsx` - Contact information and social links
-- `src/components/Education.tsx` - Education and certifications
-- `src/components/Projects.tsx` - Your projects and work
+## License
 
-### Styling
-- Colors and themes can be customized in `tailwind.config.ts`
-- Component styles are in individual component files
-- Global styles are in `src/index.css`
-
-### Content
-- Replace `src/assets/profile.jpg` with your profile picture
-- Update `public/Surya Resume Updated.pdf` with your resume
-- Modify project descriptions and links in `Projects.tsx`
-
-## 📱 Responsive Design
-
-The portfolio is fully responsive and optimized for:
-- Desktop (1200px+)
-- Tablet (768px - 1199px)
-- Mobile (320px - 767px)
-
-## 🌟 Key Sections
-
-1. **Hero**: Introduction with profile image and key information
-2. **Stats**: Quick statistics and achievements
-3. **Skills**: Technical skills and expertise areas
-4. **Projects**: Featured projects with descriptions and links
-5. **Education**: Academic background and certifications
-6. **Interests**: Areas of focus and passion
-7. **Contact**: Multiple ways to get in touch
-8. **Footer**: Contact form and additional information
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Feel free to fork this project and customize it for your own portfolio. If you find any bugs or have suggestions for improvements, please open an issue or submit a pull request.
-
-## 📞 Contact
-
-- **Email**: surya.b2024aids@sece.ac.in
-- **LinkedIn**: [Surya B](https://www.linkedin.com/in/surya-b-499669328/)
-- **GitHub**: [Surya-B-10-07-2006](https://github.com/Surya-B-10-07-2006)
-
----
-
-Built with ❤️ by Surya B
+All rights reserved.

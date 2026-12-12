@@ -60,7 +60,7 @@ export const Contact = () => {
               </a>
             </Button>
             <Button variant="outline" size="lg" className="border-primary/40 hover:border-primary hover:shadow-glow transition-smooth font-semibold w-full sm:w-auto" asChild>
-              <a href="/Surya%20Resume%20Updated.pdf" download="Surya_B_Resume.pdf">
+              <a href="/Surya_Resume.pdf" download="Surya_B_Resume.pdf">
                 View Resume
                 <ArrowRight className="w-4 h-4" />
               </a>
